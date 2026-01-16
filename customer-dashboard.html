@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://www.pitter-yachting.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline';">
+    <title>Kundenbereich - Pitter Yachtcharter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #003F7F;
+            --navy-dark: #002A54;
+            --red: #E30613;
+            --red-dark: #B80510;
+            --white: #FFFFFF;
+            --grey-bg: #F5F5F5;
+            --grey-light: #E8E8E8;
+            --grey-mid: #D0D0D0;
+            --grey-dark: #8A8A8A;
+            --text: #1A1A1A;
+            --text-light: #666666;
+            --success: #00A651;
+            --warning: #FF9800;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--white);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            border-bottom: 1px solid var(--grey-light);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 35px;
+            width: auto;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .user-info {
+            text-align: right;
+            display: none;
+        }
+
+        .user-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--navy);
+        }
+
+        .user-id {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .menu-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--navy);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: var(--grey-bg);
+            border-bottom: 1px solid var(--grey-mid);
+        }
+
+        .nav-tabs {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-tab {
+            padding: 1rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-tab:hover {
+            color: var(--navy);
+            background: var(--white);
+        }
+
+        .nav-tab.active {
+            background: var(--white);
+            color: var(--navy);
+            border-bottom: 3px solid var(--red);
+            font-weight: 700;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Section Headers */
+        .section-header {
+            background: var(--navy);
+            color: var(--white);
+            padding: 2rem 1rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 2rem 1rem;
+            background: var(--white);
+            border-bottom: 1px solid var(--grey-light);
+        }
+
+        .content-section.grey {
+            background: var(--grey-bg);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border: 1px solid var(--grey-light);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Booking Hero */
+        .booking-hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+            color: var(--white);
+            padding: 2rem 1rem;
+            position: relative;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .booking-hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--red);
+        }
+
+        .booking-hero-content {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .booking-hero-image {
+            display: none;
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border: 3px solid var(--white);
+            position: relative;
+            z-index: 1;
+        }
+
+        .yacht-name {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .booking-dates {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .booking-status {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--success);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            gap: 1px;
+            background: var(--grey-mid);
+            border: 1px solid var(--grey-mid);
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--white);
+        }
+
+        .info-label {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .info-value {
+            font-weight: 700;
+            color: var(--navy);
+            text-align: right;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 1rem 1.5rem;
+            border: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--red);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--red-dark);
+        }
+
+        .btn-secondary {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--navy-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--navy);
+            color: var(--navy);
+        }
+
+        .btn-outline:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .btn-block {
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .btn-group {
+            display: grid;
+            gap: 1rem;
+        }
+
+        /* Documents */
+        .document-list {
+            display: grid;
+            gap: 0;
+            border: 1px solid var(--grey-mid);
+        }
+
+        .document-item {
+            display: flex;
+            align-items: center;
+            padding: 1.25rem 1rem;
+            background: var(--white);
+            border-bottom: 1px solid var(--grey-light);
+            transition: background 0.2s ease;
+            cursor: pointer;
+        }
+
+        .document-item:last-child {
+            border-bottom: none;
+        }
+
+        .document-item:hover {
+            background: var(--grey-bg);
+        }
+
+        .document-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--navy);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .document-info {
+            flex: 1;
+        }
+
+        .document-name {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            color: var(--navy);
+        }
+
+        .document-meta {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .document-action {
+            color: var(--red);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        /* Crew List */
+        .crew-list {
+            border: 1px solid var(--grey-mid);
+        }
+
+        .crew-member {
+            display: flex;
+            align-items: center;
+            padding: 1.25rem 1rem;
+            background: var(--white);
+            border-bottom: 1px solid var(--grey-light);
+        }
+
+        .crew-member:last-child {
+            border-bottom: none;
+        }
+
+        .crew-number {
+            width: 40px;
+            height: 40px;
+            background: var(--navy);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1rem;
+            margin-right: 1rem;
+        }
+
+        .crew-info {
+            flex: 1;
+        }
+
+        .crew-name {
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.25rem;
+        }
+
+        .crew-role {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .crew-action {
+            color: var(--navy);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* Payment */
+        .payment-summary {
+            background: var(--navy);
+            color: var(--white);
+            padding: 2rem;
+            margin-bottom: 0;
+            text-align: center;
+            border-bottom: 4px solid var(--red);
+        }
+
+        .amount-label {
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+        }
+
+        .amount-value {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .amount-due-date {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .payment-breakdown {
+            background: var(--grey-bg);
+            padding: 1.5rem 1rem;
+            border: 1px solid var(--grey-mid);
+        }
+
+        .payment-methods {
+            display: grid;
+            gap: 0;
+            border: 1px solid var(--grey-mid);
+        }
+
+        .payment-method {
+            padding: 1.25rem 1rem;
+            background: var(--white);
+            border-bottom: 1px solid var(--grey-light);
+            cursor: pointer;
+            transition: background 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .payment-method:last-child {
+            border-bottom: none;
+        }
+
+        .payment-method:hover {
+            background: var(--grey-bg);
+        }
+
+        .payment-method.selected {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .payment-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--grey-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        .payment-method.selected .payment-icon {
+            background: var(--red);
+            color: var(--white);
+        }
+
+        /* Products */
+        .product-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border: 1px solid var(--grey-light);
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--red);
+            color: var(--white);
+            padding: 0.4rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-content {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--red);
+            margin-bottom: 1rem;
+        }
+
+        /* Alert Box */
+        .alert {
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid;
+            background: var(--white);
+        }
+
+        .alert-info {
+            border-color: var(--navy);
+            background: #E8F1F8;
+        }
+
+        .alert-success {
+            border-color: var(--success);
+            background: #E8F5EE;
+        }
+
+        .alert-warning {
+            border-color: var(--warning);
+            background: #FFF4E5;
+        }
+
+        .alert-title {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            font-size: 0.85rem;
+        }
+
+        .alert-text {
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            font-size: 0.85rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--grey-mid);
+            font-size: 1rem;
+            font-family: 'Roboto', sans-serif;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--navy);
+        }
+
+        /* QR Code */
+        .qr-container {
+            text-align: center;
+            padding: 2rem;
+            background: var(--white);
+            border: 1px solid var(--grey-mid);
+        }
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background: var(--grey-light);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border: 4px solid var(--navy);
+        }
+
+        .qr-text {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: var(--grey-mid);
+            border: 1px solid var(--grey-mid);
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-item {
+            background: var(--white);
+            padding: 1.5rem 1rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--navy);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--navy-dark);
+            color: var(--white);
+            padding: 2rem 1rem;
+            margin-top: 0;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        .footer-link:hover {
+            color: var(--red);
+        }
+
+        .footer-copy {
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 1rem;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .user-info {
+                display: block;
+            }
+
+            .booking-hero-image {
+                display: block;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .btn-group {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-row {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .booking-hero {
+                padding: 2rem;
+            }
+
+            .booking-hero-image {
+                width: 400px;
+                height: 250px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="https://www.pitter-yachting.com/images/pitter-yachtcharter-logo.svg" alt="Pitter Yachtcharter">
+            </div>
+            <div class="user-menu">
+                <div class="user-info">
+                    <div class="user-name">MAX MUSTERMANN</div>
+                    <div class="user-id">Kunden-ID: #YC-2025-04782</div>
+                </div>
+                <button class="menu-icon">MM</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-page="dashboard">Übersicht</button>
+            <button class="nav-tab" data-page="booking">Buchung</button>
+            <button class="nav-tab" data-page="documents">Dokumente</button>
+            <button class="nav-tab" data-page="crew">Crewliste</button>
+            <button class="nav-tab" data-page="payment">Zahlung</button>
+            <button class="nav-tab" data-page="extras">Extras</button>
+            <button class="nav-tab" data-page="feedback">Feedback</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page active">
+            <div class="booking-hero">
+                <div class="booking-hero-content">
+                    <h1 class="yacht-name">BAVARIA CRUISER 46</h1>
+                    <p class="booking-dates">Marina Biograd, Kroatien • 15.06.2025 - 22.06.2025</p>
+                    <span class="booking-status">BESTÄTIGT</span>
+                </div>
+                <img src="https://www.pitter-yachting.com/images/yacht/bavaria-c46/67636498-sealark/67636498-main.jpg" 
+                     alt="Bavaria Cruiser 46" 
+                     class="booking-hero-image">
+            </div>
+
+            <div class="content-section">
+                <div class="alert alert-info">
+                    <div class="alert-title">Check-in in 45 Tagen</div>
+                    <div class="alert-text">Bitte vervollständigen Sie Ihre Crewliste bis spätestens 24 Stunden vor Abreise.</div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-value">7</div>
+                        <div class="stat-label">Tage</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Kabinen</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">4/8</div>
+                        <div class="stat-label">Crew</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" style="color: var(--warning);">1.250€</div>
+                        <div class="stat-label">Offen</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section grey">
+                <div class="card">
+                    <h2 class="card-title">Ihre Reise im Überblick</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Yachttyp</span>
+                            <span class="info-value">Bavaria Cruiser 46</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Ausstattung</span>
+                            <span class="info-value">4 Kabinen / 8+2 Kojen</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Check-in</span>
+                            <span class="info-value">15.06.2025, 17:00 Uhr</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Check-out</span>
+                            <span class="info-value">22.06.2025, 09:00 Uhr</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary btn-block" onclick="showPage('documents')">DOKUMENTE</button>
+                    <button class="btn btn-primary btn-block" onclick="showPage('crew')">CREWLISTE</button>
+                    <button class="btn btn-secondary btn-block" onclick="showPage('payment')">ZAHLUNG</button>
+                    <button class="btn btn-secondary btn-block" onclick="showPage('extras')">EXTRAS BUCHEN</button>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2 class="card-title" style="margin-bottom: 1.5rem;">EMPFOHLENE EXTRAS</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            <div class="product-badge">BELIEBT</div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">Super Early Check-in</h3>
+                            <p class="product-description">Check-in bereits um 13:00 Uhr statt 17:00 Uhr. Maximale Flexibilität für Ihre Anreise.</p>
+                            <div class="product-price">150 €</div>
+                            <button class="btn btn-outline btn-block">JETZT BUCHEN</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Page -->
+        <div id="booking" class="page">
+            <div class="section-header">
+                <h1 class="section-title">Buchungsverwaltung</h1>
+                <p class="section-subtitle">Buchungsnummer: YC-2025-04782</p>
+            </div>
+
+            <div class="content-section">
+                <div class="card">
+                    <h2 class="card-title">Buchungsdetails</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Yacht</span>
+                            <span class="info-value">Bavaria Cruiser 46</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Marina</span>
+                            <span class="info-value">Biograd, Kroatien</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Check-in</span>
+                            <span class="info-value">15.06.2025, 17:00</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Check-out</span>
+                            <span class="info-value">22.06.2025, 09:00</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Dauer</span>
+                            <span class="info-value">7 Tage</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Gesamtpreis</span>
+                            <span class="info-value">3.450,00 €</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section grey">
+                <div class="card">
+                    <h2 class="card-title">Ihre Kontaktdaten</h2>
+                    <div class="form-group">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-input" value="Max Mustermann" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">E-Mail</label>
+                        <input type="email" class="form-input" value="max.mustermann@email.com" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Telefon</label>
+                        <input type="tel" class="form-input" value="+49 171 1234567" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Adresse</label>
+                        <input type="text" class="form-input" value="Musterstraße 123, 10115 Berlin" />
+                    </div>
+                    <button class="btn btn-primary btn-block">ÄNDERUNGEN SPEICHERN</button>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <div class="card">
+                    <h2 class="card-title">Buchung verwalten</h2>
+                    <div class="alert alert-info">
+                        <div class="alert-title">Hinweis zu Änderungen</div>
+                        <div class="alert-text">Für Umbuchungen und Stornierungen gelten unsere AGB. Bitte beachten Sie die Stornierungsbedingungen.</div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-outline btn-block">UMBUCHUNG ANFRAGEN</button>
+                        <button class="btn btn-outline btn-block">STORNIERUNG ANFRAGEN</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documents Page -->
+        <div id="documents" class="page">
+            <div class="section-header">
+                <h1 class="section-title">Ihre Dokumente</h1>
+                <p class="section-subtitle">Alle wichtigen Unterlagen für Ihre Reise</p>
+            </div>
+
+            <div class="content-section">
+                <div class="alert alert-success">
+                    <div class="alert-title">Vollständig</div>
+                    <div class="alert-text">Alle Dokumente sind verfügbar. Sie erhalten 14 Tage vor Abreise weitere Informationen per E-Mail.</div>
+                </div>
+
+                <div class="document-list">
+                    <div class="document-item">
+                        <div class="document-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                <polyline points="10 9 9 9 8 9"/>
+                            </svg>
+                        </div>
+                        <div class="document-info">
+                            <div class="document-name">Rechnung #2025-04782</div>
+                            <div class="document-meta">PDF • 245 KB • 02.01.2025</div>
+                        </div>
+                        <div class="document-action">→</div>
+                    </div>
+                    
+                    <div class="document-item">
+                        <div class="document-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </div>
+                        <div class="document-info">
+                            <div class="document-name">Bordpass</div>
+                            <div class="document-meta">PDF • 180 KB • 02.01.2025</div>
+                        </div>
+                        <div class="document-action">→</div>
+                    </div>
+                    
+                    <div class="document-item">
+                        <div class="document-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <div class="document-info">
+                            <div class="document-name">Revierinformationen Kroatien</div>
+                            <div class="document-meta">PDF • 3.2 MB • 15.12.2024</div>
+                        </div>
+                        <div class="document-action">→</div>
+                    </div>
+                    
+                    <div class="document-item">
+                        <div class="document-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                <polyline points="9 22 9 12 15 12 15 22"/>
+                            </svg>
+                        </div>
+                        <div class="document-info">
+                            <div class="document-name">Anfahrtsbeschreibung Marina Biograd</div>
+                            <div class="document-meta">PDF • 520 KB • 15.12.2024</div>
+                        </div>
+                        <div class="document-action">→</div>
+                    </div>
+                    
+                    <div class="document-item">
+                        <div class="document-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M2 12h20"/>
+                                <path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/>
+                            </svg>
+                        </div>
+                        <div class="document-info">
+                            <div class="document-name">Bootshandbuch Bavaria 46</div>
+                            <div class="document-meta">PDF • 8.5 MB • 01.11.2024</div>
+                        </div>
+                        <div class="document-action">→</div>
+                    </div>
+                    
+                    <div class="document-item">
+                        <div class="document-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="9" y1="15" x2="15" y2="15"/>
+                            </svg>
+                        </div>
+                        <div class="document-info">
+                            <div class="document-name">Checkliste Ein- und Ausklarierung</div>
+                            <div class="document-meta">PDF • 420 KB • 01.11.2024</div>
+                        </div>
+                        <div class="document-action">→</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Crew Page -->
+        <div id="crew" class="page">
+            <div class="section-header">
+                <h1 class="section-title">Crewverwaltung</h1>
+                <p class="section-subtitle">Verwalten Sie Ihre Crew-Mitglieder</p>
+            </div>
+
+            <div class="content-section">
+                <div class="alert alert-info">
+                    <div class="alert-title">Wichtig</div>
+                    <div class="alert-text">Die Crewliste muss spätestens 24 Stunden vor Check-in vollständig sein und wird dann automatisch exportiert.</div>
+                </div>
+
+                <div class="stats-row" style="grid-template-columns: 1fr 1fr; margin-bottom: 1.5rem;">
+                    <div class="stat-item">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Eingetragen</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Maximum</div>
+                    </div>
+                </div>
+
+                <div class="crew-list">
+                    <div class="crew-member">
+                        <div class="crew-number">1</div>
+                        <div class="crew-info">
+                            <div class="crew-name">Max Mustermann (Sie)</div>
+                            <div class="crew-role">Skipper • Geboren: 15.03.1985</div>
+                        </div>
+                        <div class="crew-action">✎</div>
+                    </div>
+
+                    <div class="crew-member">
+                        <div class="crew-number">2</div>
+                        <div class="crew-info">
+                            <div class="crew-name">Sarah Klein</div>
+                            <div class="crew-role">Co-Skipper • Geboren: 22.07.1987</div>
+                        </div>
+                        <div class="crew-action">✎</div>
+                    </div>
+
+                    <div class="crew-member">
+                        <div class="crew-number">3</div>
+                        <div class="crew-info">
+                            <div class="crew-name">Julia Müller</div>
+                            <div class="crew-role">Crew • Geboren: 10.11.1990</div>
+                        </div>
+                        <div class="crew-action">✎</div>
+                    </div>
+
+                    <div class="crew-member">
+                        <div class="crew-number">4</div>
+                        <div class="crew-info">
+                            <div class="crew-name">Thomas Schmidt</div>
+                            <div class="crew-role">Crew • Geboren: 05.05.1988</div>
+                        </div>
+                        <div class="crew-action">✎</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-block" style="margin-top: 1.5rem;">+ CREW MITGLIED HINZUFÜGEN</button>
+            </div>
+
+            <div class="content-section grey">
+                <div class="card">
+                    <h2 class="card-title">Crew einladen</h2>
+                    <p style="margin-bottom: 1rem; color: var(--text-light);">Laden Sie Ihre Crew ein, ihre eigenen Daten zu pflegen</p>
+                    
+                    <div class="form-group">
+                        <label class="form-label">E-Mail Adresse</label>
+                        <input type="email" class="form-input" placeholder="crew@email.com" />
+                    </div>
+                    
+                    <button class="btn btn-secondary btn-block">EINLADUNG SENDEN</button>
+                    
+                    <div class="alert alert-success" style="margin-top: 1.5rem; margin-bottom: 0;">
+                        <div class="alert-title">Bonus</div>
+                        <div class="alert-text">Jedes registrierte Crew-Mitglied erhält nach der Reise ein gebrandetes Fotobuch geschenkt!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Page -->
+        <div id="payment" class="page">
+            <div class="payment-summary">
+                <div class="amount-label">Offener Betrag</div>
+                <div class="amount-value">1.250,00 €</div>
+                <div class="amount-due-date">Fällig bis: 01.06.2025</div>
+            </div>
+
+            <div class="content-section">
+                <div class="payment-breakdown">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Gesamtpreis</span>
+                            <span class="info-value">3.450,00 €</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Bereits bezahlt</span>
+                            <span class="info-value" style="color: var(--success);">2.200,00 €</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Zahlungsmethode wählen</h2>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method">
+                            <div class="payment-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                    <line x1="1" y1="10" x2="23" y2="10"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div style="font-weight: 700;">Kreditkarte</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);">Visa, Mastercard, Amex</div>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-method">
+                            <div class="payment-icon">PP</div>
+                            <div>
+                                <div style="font-weight: 700;">PayPal</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);">Schnell & sicher</div>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-method">
+                            <div class="payment-icon">K</div>
+                            <div>
+                                <div style="font-weight: 700;">Klarna</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);">Jetzt kaufen, später bezahlen</div>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-method">
+                            <div class="payment-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23"/>
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div style="font-weight: 700;">Banküberweisung</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);">Klassische Überweisung</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section grey">
+                <div class="card">
+                    <h2 class="card-title">Bankverbindung</h2>
+                    <p style="margin-bottom: 1rem; color: var(--text-light);">Für klassische Überweisungen</p>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Empfänger</span>
+                            <span class="info-value">Charter Company GmbH</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">IBAN</span>
+                            <span class="info-value">DE89 3704 0044 0532 0130 00</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">BIC</span>
+                            <span class="info-value">COBADEFFXXX</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Verwendungszweck</span>
+                            <span class="info-value">YC-2025-04782</span>
+                        </div>
+                    </div>
+
+                    <div class="qr-container" style="margin-top: 1.5rem;">
+                        <div class="qr-code">
+                            <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"/>
+                                <rect x="14" y="3" width="7" height="7"/>
+                                <rect x="3" y="14" width="7" height="7"/>
+                                <rect x="14" y="14" width="7" height="7"/>
+                            </svg>
+                        </div>
+                        <p class="qr-text">QR-Code für Fotoüberweisung</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Extras Page -->
+        <div id="extras" class="page">
+            <div class="section-header">
+                <h1 class="section-title">Extras & Upgrades</h1>
+                <p class="section-subtitle">Machen Sie Ihre Reise noch komfortabler</p>
+            </div>
+
+            <div class="content-section">
+                <h2 class="card-title" style="margin-bottom: 1.5rem;">UPGRADES</h2>
+                
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            <div class="product-badge">BELIEBT</div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">Super Early Check-In</h3>
+                            <p class="product-description">Check-in bereits um 13:00 Uhr statt 17:00 Uhr</p>
+                            <div class="product-price">150 €</div>
+                            <button class="btn btn-primary btn-block">JETZT BUCHEN</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                <polyline points="9 22 9 12 15 12 15 22"/>
+                            </svg>
+                            <div class="product-badge">NEU</div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">Comfort Service Paket</h3>
+                            <p class="product-description">Endreinigung, Bettwäsche und Handtücher inklusive</p>
+                            <div class="product-price">280 €</div>
+                            <button class="btn btn-primary btn-block">JETZT BUCHEN</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                                <line x1="9" y1="9" x2="9.01" y2="9"/>
+                                <line x1="15" y1="9" x2="15.01" y2="9"/>
+                            </svg>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">Skipper Training</h3>
+                            <p class="product-description">2 Stunden persönliche Einweisung mit erfahrenem Skipper</p>
+                            <div class="product-price">180 €</div>
+                            <button class="btn btn-primary btn-block">JETZT BUCHEN</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                            </svg>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">Wassersport Paket</h3>
+                            <p class="product-description">SUP Board, Schnorchelausrüstung, Angelzubehör</p>
+                            <div class="product-price">120 €</div>
+                            <button class="btn btn-primary btn-block">JETZT BUCHEN</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section grey">
+                <h2 class="card-title" style="margin-bottom: 1.5rem;">ZUSATZLEISTUNGEN</h2>
+                
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                <polyline points="21 15 16 10 5 21"/>
+                            </svg>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">Premium Fotobuch</h3>
+                            <p class="product-description">Professionelles Fotobuch Ihrer Reise (CEWE)</p>
+                            <div class="product-price">39 €</div>
+                            <button class="btn btn-outline btn-block">MEHR ERFAHREN</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">Navigation App Premium</h3>
+                            <p class="product-description">Offline-Karten und Wettervorhersage für Ihr Revier</p>
+                            <div class="product-price">29 €</div>
+                            <button class="btn btn-outline btn-block">MEHR ERFAHREN</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            </svg>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">Revierführer Kroatien</h3>
+                            <p class="product-description">Detaillierter Führer mit Geheimtipps</p>
+                            <div class="product-price">35 €</div>
+                            <button class="btn btn-outline btn-block">MEHR ERFAHREN</button>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                                <line x1="3" y1="6" x2="21" y2="6"/>
+                                <path d="M16 10a4 4 0 0 1-8 0"/>
+                            </svg>
+                            <div class="product-badge">NEU</div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">Provisions-Service</h3>
+                            <p class="product-description">Lebensmittel & Getränke direkt an Bord geliefert</p>
+                            <div class="product-price">ab 150 €</div>
+                            <button class="btn btn-outline btn-block">MEHR ERFAHREN</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Page -->
+        <div id="feedback" class="page">
+            <div class="section-header">
+                <h1 class="section-title">Feedback & Newsletter</h1>
+                <p class="section-subtitle">Ihre Meinung ist uns wichtig</p>
+            </div>
+
+            <div class="content-section">
+                <div class="card">
+                    <h2 class="card-title">Newsletter abonnieren</h2>
+                    <p style="margin-bottom: 1rem; color: var(--text-light);">Bleiben Sie informiert über exklusive Angebote und Neuigkeiten</p>
+                    
+                    <div class="alert alert-success">
+                        <div class="alert-title">Geschenk</div>
+                        <div class="alert-text">Bei Newsletter-Anmeldung erhalten Sie und Ihre Crew nach der Reise jeweils ein gebrandetes Premium-Fotobuch!</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">E-Mail Adresse</label>
+                        <input type="email" class="form-input" value="max.mustermann@email.com" />
+                    </div>
+
+                    <div style="margin: 1rem 0;">
+                        <label style="display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer;">
+                            <input type="checkbox" style="margin-top: 0.25rem;" />
+                            <span style="font-size: 0.85rem;">Ich möchte den Newsletter erhalten und akzeptiere die Datenschutzerklärung</span>
+                        </label>
+                    </div>
+
+                    <button class="btn btn-primary btn-block">NEWSLETTER ABONNIEREN</button>
+                </div>
+            </div>
+
+            <div class="content-section grey">
+                <div class="card">
+                    <h2 class="card-title">Feedback geben</h2>
+                    
+                    <div class="alert alert-info">
+                        <div class="alert-title">Verifiziertes Feedback</div>
+                        <div class="alert-text">Als verifizierter Kunde erhalten Sie nach Ihrer Reise eine E-Mail mit der Bitte um Feedback.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Ihre Zufriedenheit</label>
+                        <div style="display: flex; gap: 0.5rem; justify-content: space-between; margin: 1rem 0;">
+                            <button class="btn btn-outline" style="flex: 1; padding: 1.5rem 0.5rem;">1</button>
+                            <button class="btn btn-outline" style="flex: 1; padding: 1.5rem 0.5rem;">2</button>
+                            <button class="btn btn-outline" style="flex: 1; padding: 1.5rem 0.5rem;">3</button>
+                            <button class="btn btn-outline" style="flex: 1; padding: 1.5rem 0.5rem;">4</button>
+                            <button class="btn btn-outline" style="flex: 1; padding: 1.5rem 0.5rem;">5</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Ihre Nachricht (optional)</label>
+                        <textarea class="form-input" rows="5" placeholder="Teilen Sie uns Ihre Gedanken mit..."></textarea>
+                    </div>
+
+                    <button class="btn btn-primary btn-block">FEEDBACK SENDEN</button>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <div class="card">
+                    <h2 class="card-title">Empfehlen Sie uns weiter</h2>
+                    <p style="margin-bottom: 1.5rem; color: var(--text-light); text-align: center;">Empfehlen Sie uns und erhalten Sie 50 € Gutschrift für Ihre nächste Buchung!</p>
+                    <button class="btn btn-secondary btn-block">EMPFEHLUNGSLINK TEILEN</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#" class="footer-link">Impressum</a>
+                <a href="#" class="footer-link">Datenschutz</a>
+                <a href="#" class="footer-link">AGB</a>
+                <a href="#" class="footer-link">Kontakt</a>
+            </div>
+            <div class="footer-copy">© 2025 Pitter Yachtcharter. Alle Rechte vorbehalten.</div>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.getElementById(pageId).classList.add('active');
+            document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const pageId = this.getAttribute('data-page');
+                showPage(pageId);
+            });
+        });
+
+        document.querySelectorAll('.document-item').forEach(item => {
+            item.addEventListener('click', function() {
+                alert('Dokument wird heruntergeladen...');
+            });
+        });
+
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function() {
+                document.querySelectorAll('.payment-method').forEach(m => {
+                    m.classList.remove('selected');
+                });
+                this.classList.add('selected');
+            });
+        });
+    </script>
+</body>
+</html>
